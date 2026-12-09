@@ -21,6 +21,8 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
+  // The live address. Link previews (LinkedIn, WhatsApp) use it to find the photo.
+  metadataBase: new URL("https://anjumkalwar.vercel.app"),
   title: "Anjum Kalwar — Software Engineer | Backend & Systems Architecture",
   description:
     "Anjum Kalwar is a Software Engineer building secure, scalable Java backends, microservices and AI-powered RAG systems for enterprise SaaS platforms.",
