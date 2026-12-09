@@ -1,26 +1,214 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+  Theme: EDITORIAL MONOCHROME (magazine style)
+  Ink and paper, big serif headlines, thin rules, one warm accent.
+  Dark/light mode is a data-theme="dark" | "light" attribute on <html>
+  (set before paint by the script in layout.tsx). This line teaches Tailwind
+  that the `dark:` prefix means "when data-theme is dark".
+*/
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------- Colour tokens: change the whole look from here ---------- */
+:root,
+[data-theme="light"] {
+  --bg: #f3efe6; /* paper */
+  --fg: #151311; /* ink */
+  --muted: #6b655b;
+  --card: rgba(255, 253, 247, 0.55);
+  --card-strong: rgba(243, 239, 230, 0.82);
+  --line: rgba(21, 19, 17, 0.16);
+  --accent: #b8410e; /* rust */
+  --primary: #151311;
+  --on-primary: #f3efe6;
+  --grain-opacity: 0.06;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+[data-theme="dark"] {
+  --bg: #0f0e0c; /* ink */
+  --fg: #ece7dc; /* paper */
+  --muted: #9a9387;
+  --card: rgba(255, 250, 240, 0.03);
+  --card-strong: rgba(15, 14, 12, 0.8);
+  --line: rgba(236, 231, 220, 0.14);
+  --accent: #ee7a46; /* warm rust */
+  --primary: #ece7dc;
+  --on-primary: #0f0e0c;
+  --grain-opacity: 0.08;
+  color-scheme: dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/*
+  Second style: EMERALD (emerald, gold & cream).
+  Turned on by data-palette="emerald" on <html> (the style button in the menu).
+  It only swaps colours — the magazine layout stays the same.
+*/
+[data-palette="emerald"][data-theme="light"],
+[data-palette="emerald"]:not([data-theme]) {
+  --bg: #f4efe3; /* cream */
+  --fg: #0e2a20; /* deep green ink */
+  --muted: #5a6a61;
+  --card: rgba(255, 252, 244, 0.55);
+  --card-strong: rgba(244, 239, 227, 0.82);
+  --line: rgba(14, 61, 46, 0.16);
+  --accent: #8a6418; /* antique gold */
+  --primary: #0f3d2e; /* emerald */
+  --on-primary: #f4efe3;
+  --glow-1: rgba(16, 122, 87, 0.16);
+  --glow-2: rgba(199, 154, 58, 0.16);
+  --grain-opacity: 0.05;
+}
+
+[data-palette="emerald"][data-theme="dark"] {
+  --bg: #05110c; /* green-black */
+  --fg: #ece6d6; /* cream */
+  --muted: #93a398;
+  --card: rgba(22, 64, 48, 0.22);
+  --card-strong: rgba(5, 17, 12, 0.8);
+  --line: rgba(216, 180, 100, 0.16);
+  --accent: #d8b464; /* gold */
+  --primary: #d8b464;
+  --on-primary: #08180f;
+  --glow-1: rgba(16, 140, 98, 0.2);
+  --glow-2: rgba(216, 180, 100, 0.1);
+  --grain-opacity: 0.07;
+}
+
+/* Soft drifting glows — only visible in the Emerald style */
+.palette-glow {
+  display: none;
+}
+[data-palette="emerald"] .palette-glow {
+  display: block;
+}
+.blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(110px);
+  animation: drift 24s ease-in-out infinite;
+}
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(6%, -8%) scale(1.08);
+  }
+  66% {
+    transform: translate(-5%, 6%) scale(0.95);
   }
 }
 
+/* The cover photo is black & white in Editorial, full colour in Emerald */
+[data-palette="emerald"] .cover-photo {
+  filter: none;
+}
+
+/* Expose the tokens to Tailwind, e.g. text-muted, border-line, bg-primary */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-card-strong: var(--card-strong);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-instrument-serif);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  transition:
+    background-color 0.5s ease,
+    color 0.5s ease;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* Frosted paper — used for the menu bar */
+.glass-strong {
+  background: var(--card-strong);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+/* Small uppercase label, like a magazine section tag */
+.kicker {
+  font-family: var(--font-geist-sans), sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Ink button: dark on paper, paper on dark */
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+.btn-primary:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* Link with an underline that grows from the left on hover */
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.35s ease;
+}
+.link-underline:hover {
+  background-size: 100% 1px;
+}
+
+/* Big first letter at the start of a paragraph */
+.drop-cap::first-letter {
+  float: left;
+  font-family: var(--font-instrument-serif), serif;
+  font-size: 4.6em;
+  line-height: 0.8;
+  padding: 0.08em 0.12em 0 0;
+  color: var(--accent);
+}
+
+/* Film grain gives the paper a printed texture */
+.grain {
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Respect people who turn animations off in their OS */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
