@@ -38,7 +38,7 @@ export const stats = [
   { value: 5, suffix: "", label: "Enterprise microservices" },
   { value: 4, suffix: "+", label: "End-to-end projects" },
   { value: 3, suffix: "", label: "Languages in my legal AI" },
-  { value: 2, suffix: "", label: "Tech events led" },
+  { value: 4, suffix: "", label: "Events organized & led" },
 ];
 
 export const about = {
@@ -98,6 +98,17 @@ export const experience = [
     ],
     services: ["Pulser", "Altair", "Sales Service", "Horizon", "Security Service"],
     stack: ["Java", "Python", "REST", "Swagger", "PostgreSQL", "MySQL", "Cloud"],
+  },
+];
+
+/* Earlier roles, shown as a small card under the main job */
+export const previousRoles = [
+  {
+    role: "WordPress Developer Intern",
+    company: "Secure Solutions",
+    companyNote: "Skill Development Council Karachi",
+    period: "Jun 2025 — Sep 2025",
+    text: "Three-month internship developing WordPress websites.",
   },
 ];
 
@@ -221,38 +232,212 @@ export const education = {
   note: "Final semester",
 };
 
-export const certifications = [
+/* Scanned certificate pictures (shown in the gallery and the photo viewer) */
+const landscape = { width: 1750, height: 1132 };
+const wide = { width: 2352, height: 1750 };
+export const certificateImages = [
+  { src: "/certificates/coders-clash-design-lead.jpg", caption: "Design Lead — Coder’s Clash 2025", ...landscape },
+  { src: "/certificates/maths-in-nature-organizer.jpg", caption: "Organizer — Mathematics in Nature Poster Competition", ...wide },
+  { src: "/certificates/supercomp24-co-lead.jpg", caption: "Co-Lead, Designing — SuperComp ’24", ...landscape },
+  { src: "/certificates/supercomp24-member.jpg", caption: "Designing Team Member — SuperComp ’24", ...landscape },
+  { src: "/certificates/wordpress-internship.jpg", caption: "Internship — WordPress Developer", ...landscape },
+  { src: "/certificates/latex-workshop.jpg", caption: "Mathematical Writing with LaTeX — Workshop", ...wide },
+  { src: "/certificates/supercomp24-query-quest.jpg", caption: "Query Quest — SuperComp ’24", ...wide },
+  { src: "/certificates/coders-clash-participation.jpg", caption: "Coder’s Clash — Speed Programming", ...landscape },
+].map((c) => ({ ...c, alt: `Certificate: ${c.caption}` }));
+
+/* Certificates, grouped. "note" = one short line about each.
+   "image" = which picture above belongs to it (opens in the viewer). */
+export const certifications: {
+  group: string;
+  items: { title: string; issuer: string; year?: string; note: string; link?: string; image?: string }[];
+}[] = [
   {
-    title: "SuperComp ’26 — Project Exhibition",
-    issuer: "BUCIS, Bahria University",
-    year: "2026",
-    link: "https://participant-supercomp.bucis.org/verify/SC26-4X33-45KF",
+    group: "Leadership & recognition",
+    items: [
+      {
+        title: "Design Lead — Coder’s Clash 2025",
+        issuer: "Dept. of Computer Science, Bahria University",
+        year: "2025",
+        note: "Certificate of Recognition for visionary leadership in organizing the event.",
+        image: "/certificates/coders-clash-design-lead.jpg",
+      },
+      {
+        title: "Organizer — Mathematics in Nature Poster Competition",
+        issuer: "Dept. of Humanities & Social Sciences, Bahria University",
+        year: "2024",
+        note: "Appreciation for organizing the 1st poster competition.",
+        image: "/certificates/maths-in-nature-organizer.jpg",
+      },
+      {
+        title: "Co-Lead, Designing — SuperComp ’24",
+        issuer: "BUCIS, Bahria University",
+        year: "2024",
+        note: "Appreciation for leadership of the designing team.",
+        image: "/certificates/supercomp24-co-lead.jpg",
+      },
+      {
+        title: "Designing Team Member — SuperComp ’24",
+        issuer: "BUCIS, Bahria University",
+        year: "2024",
+        note: "Appreciation for work on the event’s designs.",
+        image: "/certificates/supercomp24-member.jpg",
+      },
+    ],
   },
-  { title: "Introduction to Generative AI", issuer: "Google Cloud SkillUp · Simplilearn", year: "2026" },
-  { title: "Professional Excellence Certificate in Data Science", issuer: "IBM", year: "2025" },
-  { title: "WordPress 101", issuer: "Coursera", year: "2025" },
+  {
+    group: "Internship & courses",
+    items: [
+      {
+        title: "Internship — WordPress Developer",
+        issuer: "Secure Solutions · Skill Development Council Karachi",
+        year: "2025",
+        note: "Completed a 3-month internship, Jun – Sep 2025.",
+        image: "/certificates/wordpress-internship.jpg",
+      },
+      {
+        title: "Introduction to Generative AI",
+        issuer: "Google Cloud SkillUp · Simplilearn",
+        year: "2026",
+        note: "Foundations of generative AI and LLMs.",
+      },
+      {
+        title: "Professional Excellence Certificate in Data Science",
+        issuer: "IBM",
+        year: "2025",
+        note: "Data analysis and machine-learning fundamentals.",
+      },
+      { title: "WordPress 101", issuer: "Coursera", year: "2025", note: "Building and managing WordPress sites." },
+    ],
+  },
+  {
+    group: "Competitions & workshops",
+    items: [
+      {
+        title: "SuperComp ’26 — Project Exhibition",
+        issuer: "BUCIS, Bahria University",
+        year: "2026",
+        note: "Exhibited Barq-e-Insaf, our final-year project.",
+        link: "https://participant-supercomp.bucis.org/verify/SC26-4X33-45KF",
+      },
+      {
+        title: "Mathematical Writing with LaTeX",
+        issuer: "Dept. of Humanities & Social Sciences, Bahria University",
+        year: "2025",
+        note: "Workshop on writing scientific equations in LaTeX.",
+        image: "/certificates/latex-workshop.jpg",
+      },
+      {
+        title: "Query Quest — SuperComp ’24",
+        issuer: "BUCIS, Bahria University",
+        year: "2024",
+        note: "Participated in the SQL query competition.",
+        image: "/certificates/supercomp24-query-quest.jpg",
+      },
+      {
+        title: "Coder’s Clash — Speed Programming",
+        issuer: "BUCIS, Bahria University",
+        note: "Participated in the speed programming competition.",
+        image: "/certificates/coders-clash-participation.jpg",
+      },
+    ],
+  },
 ];
 
-export const leadership = [
+/* My designing journey at BUCIS, oldest first */
+export const designJourney = [
   {
-    role: "Lead Organizer",
-    event: "Designing Competition — Teknofest Pakistan Pre-Event",
-    place: "Bahria University · 2025",
-    text: "Led planning and execution: task allocation, scheduling and participant management.",
+    year: "2024",
+    role: "Member",
+    event: "Designing Team · SuperComp ’24",
+    text: "Started by designing posters and visuals for the event.",
   },
   {
+    year: "2024",
+    role: "Co-Lead",
+    event: "Designing Team · SuperComp ’24",
+    text: "Co-led the designing team for BUCIS’s flagship tech event.",
+  },
+  {
+    year: "Dec 2024",
+    role: "Organizer",
+    event: "“Mathematics in Nature” Poster Competition",
+    text: "Organized the 1st poster competition — Discovering Patterns Around Us.",
+  },
+  {
+    year: "2025",
     role: "Design Lead",
-    event: "SuperComp & Coder's Clash",
-    place: "Bahria University · 2024",
-    text: "Led the design team behind all event branding, digital posters, standees and visual collateral.",
+    event: "Coder’s Clash 2025",
+    text: "Led all event branding, posters and standees. Recognized for leadership.",
+  },
+  {
+    year: "2025",
+    role: "Lead Organizer",
+    event: "Designing Competition · Teknofest Pakistan Pre-Event",
+    text: "Planned and ran the competition, from registrations to judging.",
+  },
+  {
+    year: "2026",
+    role: "Mentor",
+    event: "Designing · BUCIS",
+    text: "Now mentoring the next designing team.",
+    current: true,
   },
 ];
+
+export const teknofest = {
+  kicker: "Teknofest Pakistan · Pre-Event",
+  title: "Designing Competition",
+  role: "Lead Organizer",
+  place: "Bahria University, Karachi Campus",
+  description:
+    "I organized and led the designing competition: planning, task allocation, scheduling, registrations and judging.",
+  points: ["Planning & scheduling", "Registrations & participants", "Judging the entries"],
+  photos: [
+    {
+      src: "/teknofest/registration-desk.jpg",
+      alt: "Anjum checking participant registrations at the competition desk",
+      caption: "Managing registrations at the desk.",
+      width: 960,
+      height: 1280,
+    },
+    {
+      src: "/teknofest/guiding-participants.jpg",
+      alt: "Anjum guiding participants in the computer lab",
+      caption: "Guiding participants during the competition.",
+      width: 960,
+      height: 1280,
+    },
+    {
+      src: "/teknofest/reviewing-submissions.jpg",
+      alt: "Anjum reviewing competition papers in the lab",
+      caption: "Reviewing submissions in the lab.",
+      width: 1000,
+      height: 1332,
+    },
+    {
+      src: "/teknofest/judging-podium.jpg",
+      alt: "Anjum noting scores at the judging podium",
+      caption: "Recording scores at the judging podium.",
+      width: 1000,
+      height: 1332,
+    },
+    {
+      src: "/teknofest/evaluating-entries.jpg",
+      alt: "Anjum evaluating competition entries",
+      caption: "Evaluating the entries.",
+      width: 960,
+      height: 1280,
+    },
+  ],
+};
 
 export const navLinks = [
   { href: "#about", label: "About" },
   { href: "#experience", label: "Experience" },
   { href: "#projects", label: "Projects" },
   { href: "#exhibition", label: "Exhibition" },
+  { href: "#design", label: "Design" },
   { href: "#skills", label: "Skills" },
   { href: "#contact", label: "Contact" },
 ];

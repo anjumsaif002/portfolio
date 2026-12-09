@@ -139,11 +139,13 @@ export function LightboxPhoto({
   photo,
   className = "",
   sizes,
+  fit = "cover",
 }: {
   index: number;
   photo: LightboxImage;
   className?: string;
   sizes: string;
+  fit?: "cover" | "contain";
 }) {
   const open = useContext(OpenContext);
   return (
@@ -158,11 +160,31 @@ export function LightboxPhoto({
         alt={photo.alt}
         fill
         sizes={sizes}
-        className="object-cover transition duration-700 group-hover:scale-[1.04]"
+        className={`${fit === "contain" ? "object-contain p-3" : "object-cover"} transition duration-700 group-hover:scale-[1.04]`}
       />
       <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-4 pb-3 pt-10 text-left text-sm text-white opacity-0 transition duration-500 group-hover:opacity-100">
         {photo.caption}
       </span>
+    </button>
+  );
+}
+
+/* A small text button that opens the viewer at a given picture */
+export function LightboxTrigger({
+  index,
+  label,
+  children,
+  className = "",
+}: {
+  index: number;
+  label: string;
+  children: ReactNode;
+  className?: string;
+}) {
+  const open = useContext(OpenContext);
+  return (
+    <button type="button" onClick={() => open(index)} aria-label={label} className={className}>
+      {children}
     </button>
   );
 }

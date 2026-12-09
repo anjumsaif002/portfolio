@@ -6,20 +6,34 @@
 import Image from "next/image";
 import {
   about,
+  certificateImages,
   certifications,
+  designJourney,
   education,
   exhibition,
   experience,
   focusAreas,
-  leadership,
+  previousRoles,
   profile,
   projects,
   skills,
   stats,
+  teknofest,
 } from "../data";
-import { ArrowUpRight, Award, Check, GitHub, iconMap, MapPin, Server, type IconName } from "./icons";
+import {
+  ArrowUpRight,
+  Award,
+  Briefcase,
+  Check,
+  GitHub,
+  GraduationCap,
+  iconMap,
+  MapPin,
+  Server,
+  type IconName,
+} from "./icons";
 import { CopyButton } from "./copy-button";
-import { LightboxPhoto, LightboxProvider } from "./lightbox";
+import { LightboxPhoto, LightboxProvider, LightboxTrigger } from "./lightbox";
 import { Counter, MaskLines, Reveal, Rule } from "./motion";
 
 /* "01 ———— ABOUT" header followed by a serif title */
@@ -204,6 +218,29 @@ export function Experience() {
                   ))}
                 </div>
               </aside>
+            </div>
+          </article>
+        </Reveal>
+      ))}
+
+      {/* Earlier roles: a compact card under the main job */}
+      {previousRoles.map((r) => (
+        <Reveal key={r.company} className="mt-6">
+          <article className={`${card} flex flex-wrap items-center gap-5 p-6 sm:px-9`}>
+            <span className="grid h-11 w-11 shrink-0 place-items-center border border-line text-accent">
+              <Briefcase width={20} height={20} />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="kicker text-muted">Previously</p>
+              <h3 className="mt-1 font-serif text-2xl leading-tight">{r.role}</h3>
+              <p className="mt-0.5 text-sm">
+                <span className="font-semibold">{r.company}</span>
+                <span className="text-muted"> · {r.companyNote}</span>
+              </p>
+            </div>
+            <div className="sm:text-right">
+              <p className="text-sm font-medium">{r.period}</p>
+              <p className="mt-1 text-sm text-muted">{r.text}</p>
             </div>
           </article>
         </Reveal>
@@ -462,11 +499,101 @@ export function Exhibition() {
   );
 }
 
+/* ---------------- Design & leadership at BUCIS ---------------- */
+export function Design() {
+  return (
+    <LightboxProvider photos={teknofest.photos}>
+      <section id="design" className="mx-auto max-w-6xl px-5 py-24">
+        <SectionHeading no="05" label="Design & Leadership" title="Leading design at BUCIS — from member to mentor." />
+
+        <div className="grid gap-10 lg:grid-cols-12">
+          {/* Journey timeline */}
+          <div className="lg:col-span-7">
+            <p className="kicker text-accent">My designing journey</p>
+            <ol className="relative mt-6 border-l border-line">
+              {designJourney.map((s, i) => (
+                <li key={s.role + s.event} className="relative pb-8 pl-8 last:pb-0">
+                  <Reveal delay={i * 0.06}>
+                    <span
+                      aria-hidden
+                      className={`absolute -left-[7px] top-1.5 h-3.5 w-3.5 rounded-full border-2 ${
+                        s.current ? "border-accent bg-accent" : "border-accent bg-bg"
+                      }`}
+                    />
+                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                      <span className="font-mono text-xs text-muted">{s.year}</span>
+                      <h3 className="font-serif text-2xl leading-tight">{s.role}</h3>
+                      {s.current && (
+                        <span className="border border-accent/40 px-2 py-0.5 text-[0.7rem] font-medium uppercase tracking-wider text-accent">
+                          Now
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-0.5 text-sm font-medium">{s.event}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-muted">{s.text}</p>
+                  </Reveal>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          {/* Teknofest story */}
+          <Reveal delay={0.1} className="lg:col-span-5">
+            <div className={`${card} p-7 sm:p-8 lg:sticky lg:top-28`}>
+              <p className="kicker text-accent">{teknofest.kicker}</p>
+              <h3 className="mt-3 font-serif text-3xl leading-tight sm:text-4xl">{teknofest.title}</h3>
+              <p className="mt-2 inline-flex items-center gap-2 bg-primary px-3 py-1 text-sm font-medium text-on-primary">
+                <Award width={15} height={15} /> {teknofest.role}
+              </p>
+              <p className="mt-5 leading-relaxed">{teknofest.description}</p>
+              <ul className="mt-5 grid gap-2.5">
+                {teknofest.points.map((p) => (
+                  <li key={p} className="flex items-center gap-3 text-sm">
+                    <span className="grid h-6 w-6 shrink-0 place-items-center bg-accent/10 text-accent">
+                      <Check width={14} height={14} />
+                    </span>
+                    {p}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-6 flex items-center gap-1.5 border-t border-line pt-4 text-sm text-muted">
+                <MapPin width={14} height={14} /> {teknofest.place}
+              </p>
+            </div>
+          </Reveal>
+        </div>
+
+        {/* Teknofest photo strip */}
+        <div className="mt-14">
+          <div className="flex items-baseline justify-between gap-4">
+            <p className="kicker text-accent">From the competition</p>
+            <p className="text-xs text-muted">Click a photo to view it</p>
+          </div>
+          <ul className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            {teknofest.photos.map((p, i) => (
+              <li key={p.src} className={i === 4 ? "max-sm:col-span-2 max-sm:mx-auto max-sm:w-1/2" : ""}>
+                <Reveal delay={i * 0.06}>
+                  <LightboxPhoto
+                    index={i}
+                    photo={p}
+                    className="aspect-[3/4]"
+                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+                  />
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </LightboxProvider>
+  );
+}
+
 /* ---------------- Skills ---------------- */
 export function Skills() {
   return (
     <section id="skills" className="mx-auto max-w-6xl px-5 py-24">
-      <SectionHeading no="05" label="Skills" title="The tools behind the work." />
+      <SectionHeading no="06" label="Skills" title="The tools behind the work." />
       <div className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
         {skills.map((g, i) => (
           <Reveal key={g.group} delay={i * 0.08}>
@@ -494,61 +621,92 @@ export function Skills() {
 export function Credentials() {
   return (
     <section className="mx-auto max-w-6xl px-5 py-24">
-      <SectionHeading no="06" label="Background" title="Education, credentials & leadership." />
-      <div className="grid gap-12 lg:grid-cols-3">
-        <Reveal>
-          <div className="border-t border-fg pt-5">
+      <SectionHeading no="07" label="Background" title="Education & certificates." />
+
+      {/* Education */}
+      <Reveal>
+        <div className={`${card} flex flex-wrap items-center gap-5 p-6 sm:px-9`}>
+          <span className="grid h-12 w-12 shrink-0 place-items-center bg-primary text-on-primary">
+            <GraduationCap width={22} height={22} />
+          </span>
+          <div className="min-w-0 flex-1">
             <p className="kicker text-accent">Education</p>
-            <h3 className="mt-5 font-serif text-3xl">{education.degree}</h3>
-            <p className="mt-1 text-muted">{education.school}</p>
-            <p className="mt-4 text-sm text-muted">
-              {education.period} · {education.note}
-            </p>
+            <h3 className="mt-1 font-serif text-3xl leading-tight">{education.degree}</h3>
+            <p className="mt-0.5 text-muted">{education.school}</p>
           </div>
-        </Reveal>
+          <p className="text-sm text-muted">
+            {education.period} · {education.note}
+          </p>
+        </div>
+      </Reveal>
 
-        <Reveal delay={0.08}>
-          <div className="border-t border-fg pt-5">
-            <p className="kicker text-accent">Certifications</p>
-            <ul className="mt-5">
-              {certifications.map((c) => (
-                <li key={c.title} className="border-b border-line py-3 first:pt-0">
-                  <p className="font-serif text-xl leading-snug">{c.title}</p>
-                  <p className="mt-1 text-sm text-muted">
-                    {c.issuer} · {c.year}
-                    {c.link && (
-                      <a
-                        href={c.link}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="ml-2 inline-flex items-center gap-0.5 font-medium text-accent hover:underline"
-                      >
-                        Verify <ArrowUpRight width={12} height={12} />
-                      </a>
-                    )}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.16}>
-          <div className="border-t border-fg pt-5">
-            <p className="kicker text-accent">Leadership</p>
-            <ul className="mt-5">
-              {leadership.map((l) => (
-                <li key={l.event} className="border-b border-line py-3 first:pt-0">
-                  <p className="font-serif text-xl">{l.role}</p>
-                  <p className="text-sm italic">{l.event}</p>
-                  <p className="mt-1 text-sm leading-relaxed text-muted">{l.text}</p>
-                  <p className="mt-2 text-xs text-muted">{l.place}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Reveal>
+      <LightboxProvider photos={certificateImages}>
+      {/* Certificate pictures */}
+      <div className="mt-12">
+        <div className="flex items-baseline justify-between gap-4">
+          <p className="kicker text-accent">My certificates</p>
+          <p className="text-xs text-muted">Click a certificate to view it</p>
+        </div>
+        <ul className="mt-5 grid grid-cols-2 gap-4 md:grid-cols-4">
+          {certificateImages.map((c, i) => (
+            <li key={c.src}>
+              <Reveal delay={(i % 4) * 0.06}>
+                <LightboxPhoto
+                  index={i}
+                  photo={c}
+                  fit="contain"
+                  className="aspect-[3/2] bg-white"
+                  sizes="(max-width: 768px) 50vw, 25vw"
+                />
+                <p className="mt-2 text-sm leading-snug">{c.caption}</p>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
       </div>
+
+      {/* Certificates, in three groups */}
+      <div className="mt-14 grid gap-12 lg:grid-cols-3">
+        {certifications.map((g, gi) => (
+          <Reveal key={g.group} delay={gi * 0.08}>
+            <div className="border-t border-fg pt-5">
+              <p className="kicker text-accent">{g.group}</p>
+              <ul className="mt-5">
+                {g.items.map((c) => (
+                  <li key={c.title} className="border-b border-line py-4 first:pt-0 last:border-b-0">
+                    <p className="font-serif text-xl leading-snug">{c.title}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-muted">{c.note}</p>
+                    <p className="mt-1.5 text-xs text-muted">
+                      {c.issuer}
+                      {c.year && ` · ${c.year}`}
+                      {c.link && (
+                        <a
+                          href={c.link}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="ml-2 inline-flex items-center gap-0.5 font-medium text-accent hover:underline"
+                        >
+                          Verify <ArrowUpRight width={12} height={12} />
+                        </a>
+                      )}
+                      {c.image && (
+                        <LightboxTrigger
+                          index={certificateImages.findIndex((img) => img.src === c.image)}
+                          label={`View certificate: ${c.title}`}
+                          className="ml-2 inline-flex items-center gap-0.5 font-medium text-accent hover:underline"
+                        >
+                          View <ArrowUpRight width={12} height={12} />
+                        </LightboxTrigger>
+                      )}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+      </LightboxProvider>
     </section>
   );
 }
@@ -565,7 +723,7 @@ export function Contact() {
   return (
     <section id="contact" className="mx-auto max-w-6xl px-5 pb-24 pt-24">
       <div className="kicker flex items-center gap-4 text-muted">
-        <span className="text-accent">07</span>
+        <span className="text-accent">08</span>
         <Rule className="flex-1" />
         <span>Contact</span>
       </div>

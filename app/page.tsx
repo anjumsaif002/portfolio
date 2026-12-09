@@ -5,6 +5,7 @@ import {
   About,
   Contact,
   Credentials,
+  Design,
   Exhibition,
   Experience,
   Footer,
@@ -27,6 +28,7 @@ export default function Home() {
         <Experience />
         <Projects />
         <Exhibition />
+        <Design />
         <Skills />
         <Credentials />
         <Contact />
