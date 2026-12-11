@@ -199,16 +199,17 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Endless sideways band (two copies of the list slide by one copy's width) */
-.marquee-track {
-  animation: marquee 38s linear infinite;
+/* Arrow that nudges forward, like data moving to the next step */
+.nudge {
+  animation: nudge 1.4s ease-in-out infinite;
 }
-@keyframes marquee {
-  from {
-    transform: translateX(0);
+@keyframes nudge {
+  0%,
+  100% {
+    transform: translateX(-2px);
   }
-  to {
-    transform: translateX(-50%);
+  50% {
+    transform: translateX(3px);
   }
 }
 

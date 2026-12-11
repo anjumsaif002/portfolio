@@ -29,16 +29,15 @@ import {
   GraduationCap,
   iconMap,
   MapPin,
-  Server,
   type IconName,
 } from "./icons";
 import { CopyButton } from "./copy-button";
+import { PolaroidGallery, ServiceFlow } from "./graphics";
 import { LightboxPhoto, LightboxProvider, LightboxTrigger } from "./lightbox";
 import {
   Counter,
   DrawnTimeline,
   ImageReveal,
-  Marquee,
   MaskLines,
   Reveal,
   Rule,
@@ -91,17 +90,6 @@ export function Stats() {
         ))}
       </div>
       <Rule />
-    </section>
-  );
-}
-
-/* ---------------- Scrolling skills band ---------------- */
-export function SkillBand() {
-  return (
-    <section aria-label="Core skills" className="border-b border-line">
-      <Marquee
-        items={["Java", "REST APIs", "Microservices", "PostgreSQL", "System Design", "Python", "RAG & AI", "Swagger / OpenAPI", "Cloud"]}
-      />
     </section>
   );
 }
@@ -161,7 +149,9 @@ export function About() {
 
 /* ---------------- Experience ---------------- */
 export function Experience() {
+  const certPhotos = certificateImages.filter((c) => experience.some((j) => j.certificate === c.src));
   return (
+    <LightboxProvider photos={certPhotos}>
     <section id="experience" className="mx-auto max-w-6xl px-5 py-24">
       <SectionHeading no="02" label="Experience" title="Building enterprise SaaS for a US company." />
 
@@ -213,10 +203,73 @@ export function Experience() {
               </div>
             </header>
 
+            {/* Internship certificate: small preview + button */}
+            {job.certificate && (
+              <div className="flex flex-wrap items-center gap-5 border-b border-line bg-accent/[0.05] px-7 py-5 sm:px-9">
+                <div className="w-36 shrink-0 bg-white p-1.5 shadow-lg shadow-black/10 transition duration-300 hover:-rotate-1 hover:scale-105">
+                  <LightboxPhoto
+                    index={certPhotos.findIndex((c) => c.src === job.certificate)}
+                    photo={certPhotos.find((c) => c.src === job.certificate)!}
+                    fit="contain"
+                    showCaption={false}
+                    className="aspect-[4/3] border-0 bg-white"
+                    sizes="144px"
+                  />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="kicker text-accent">Certificate</p>
+                  <p className="mt-1 font-serif text-2xl leading-tight">Software Engineer Intern — {job.company}</p>
+                  <p className="mt-1 text-sm text-muted">
+                    Completed the internship, then joined the team full-time as a Software Engineer.
+                  </p>
+                </div>
+                <LightboxTrigger
+                  index={certPhotos.findIndex((c) => c.src === job.certificate)}
+                  label="View ZEDTEX internship certificate"
+                  className="btn-primary inline-flex items-center gap-2 px-5 py-3 text-sm font-medium"
+                >
+                  <Award width={16} height={16} /> View certificate
+                </LightboxTrigger>
+              </div>
+            )}
+
             <div className="grid lg:grid-cols-12">
               {/* What I do */}
               <div className="p-7 sm:p-9 lg:col-span-7">
                 <p className="max-w-2xl text-[1.05rem] leading-relaxed">{job.summary}</p>
+
+                {/* Live work: links people can open */}
+                {job.links && (
+                  <>
+                    <p className="kicker mt-8 text-accent">See my work live</p>
+                    <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                      {job.links.map((l, i) => (
+                        <Reveal key={l.href} delay={i * 0.08}>
+                          <a
+                            href={l.href}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="group relative flex h-full flex-col overflow-hidden border border-line bg-bg/60 p-4 transition duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-xl hover:shadow-black/10"
+                          >
+                            <span className="flex items-center gap-2">
+                              <span className="relative flex h-2 w-2">
+                                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60" />
+                                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+                              </span>
+                              <span className="text-xs uppercase tracking-wider text-muted">Live</span>
+                            </span>
+                            <span className="mt-2 font-serif text-2xl leading-tight">{l.label}</span>
+                            <span className="mt-0.5 text-sm text-muted">{l.text}</span>
+                            <span className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-accent">
+                              {l.cta}
+                              <ArrowUpRight width={14} height={14} className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                            </span>
+                          </a>
+                        </Reveal>
+                      ))}
+                    </div>
+                  </>
+                )}
                 <p className="kicker mt-8 text-accent">What I do</p>
                 <ul className="mt-5 grid gap-x-8 gap-y-6 sm:grid-cols-2">
                   {job.points.map((p, i) => (
@@ -238,20 +291,9 @@ export function Experience() {
               {/* Microservices + stack */}
               <aside className="border-t border-line bg-primary/[0.03] p-7 sm:p-9 lg:col-span-5 lg:border-l lg:border-t-0">
                 <p className="kicker text-accent">Microservices I build &amp; integrate</p>
-                <ul className="mt-5 grid gap-2.5">
-                  {job.services.map((s, i) => (
-                    <li key={s}>
-                      <Reveal
-                        delay={0.1 + i * 0.06}
-                        className="flex items-center gap-3 border border-line bg-bg/60 px-4 py-3 transition-colors hover:border-accent"
-                      >
-                        <Server width={17} height={17} className="text-accent" />
-                        <span className="font-medium">{s}</span>
-                        <span className="ml-auto text-xs text-muted">service</span>
-                      </Reveal>
-                    </li>
-                  ))}
-                </ul>
+                <div className="mt-4">
+                  <ServiceFlow />
+                </div>
                 <p className="kicker mt-8 text-accent">Tech stack</p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {job.stack.map((t) => (
@@ -282,11 +324,22 @@ export function Experience() {
             <div className="sm:text-right">
               <p className="text-sm font-medium">{r.period}</p>
               <p className="mt-1 text-sm text-muted">{r.text}</p>
+              {r.link && (
+                <a
+                  href={r.link.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-1 inline-flex items-center gap-1 text-sm font-medium text-accent hover:underline"
+                >
+                  {r.link.label} <ArrowUpRight width={13} height={13} />
+                </a>
+              )}
             </div>
           </article>
         </Reveal>
       ))}
     </section>
+    </LightboxProvider>
   );
 }
 
@@ -343,6 +396,7 @@ export function Projects() {
               <div className="flex flex-wrap items-center gap-3">
                 <span className="kicker text-accent">Featured project</span>
                 <span className="border border-line px-2.5 py-0.5 text-xs text-muted">{featured.status}</span>
+                {featured.period && <span className="font-mono text-xs text-muted">{featured.period}</span>}
               </div>
               <h3 className="mt-4 font-serif text-5xl leading-none">{featured.title}</h3>
               <p className="mt-2 text-lg font-medium text-accent">{featured.subtitle}</p>
@@ -394,7 +448,7 @@ export function Projects() {
                   </Reveal>
                   {i < flow.length - 1 && (
                     <span className="absolute -right-3 top-1/2 z-10 hidden -translate-y-1/2 bg-bg px-0.5 text-accent lg:block">
-                      →
+                      <span className="nudge inline-block">→</span>
                     </span>
                   )}
                 </li>
@@ -417,7 +471,10 @@ export function Projects() {
                   <span className="grid h-11 w-11 place-items-center bg-accent/10 text-accent transition group-hover:bg-accent group-hover:text-bg">
                     <Icon width={20} height={20} />
                   </span>
-                  <span className="text-xs text-muted">{p.category}</span>
+                  <span className="text-right text-xs text-muted">
+                    {p.category}
+                    {p.period && <span className="mt-0.5 block font-mono">{p.period}</span>}
+                  </span>
                 </div>
                 <h3 className="mt-5 font-serif text-2xl leading-tight">{p.title}</h3>
                 <p className="mt-1 text-sm font-medium text-accent">{p.subtitle}</p>
@@ -614,21 +671,9 @@ export function Design() {
             <p className="kicker text-accent">From the competition</p>
             <p className="text-xs text-muted">Click a photo to view it</p>
           </div>
-          {/* Bento layout: one large photo + four smaller ones */}
-          <ul className="mt-5 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-            {teknofest.photos.map((p, i) => (
-              <li key={p.src} className={i === 0 ? "col-span-2 lg:row-span-2" : ""}>
-                <ImageReveal delay={i * 0.1} className="h-full">
-                  <LightboxPhoto
-                    index={i}
-                    photo={p}
-                    className={i === 0 ? "aspect-[4/5] h-full sm:aspect-[4/3] lg:aspect-auto" : "aspect-[4/5]"}
-                    sizes={i === 0 ? "(max-width: 1024px) 100vw, 50vw" : "(max-width: 1024px) 50vw, 25vw"}
-                  />
-                </ImageReveal>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-8">
+            <PolaroidGallery photos={teknofest.photos} />
+          </div>
         </div>
       </section>
     </LightboxProvider>

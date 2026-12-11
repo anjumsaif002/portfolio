@@ -86,6 +86,22 @@ export const experience = [
     period: "Jun 2026 — Present",
     current: true,
     // How the role grew: joined as an intern, now a Software Engineer
+    certificate: "/certificates/zedtex-internship.jpg",
+    // Live work I can show from ZEDTEX
+    links: [
+      {
+        label: "Horizon",
+        text: "Web app I'm building right now",
+        href: "https://dev.zedtex.us/",
+        cta: "Open live site",
+      },
+      {
+        label: "Andromeda API",
+        text: "REST API documented with Swagger",
+        href: "https://lucidop-andromeda-api-dev-141049784790.us-central1.run.app/",
+        cta: "Open Swagger docs",
+      },
+    ],
     growth: [
       { role: "Software Engineer Intern", note: "Completed the internship programme" },
       { role: "Software Engineer", note: "Current role" },
@@ -113,7 +129,8 @@ export const previousRoles = [
     company: "Secure Solutions",
     companyNote: "Skill Development Council Karachi",
     period: "Jun 2025 — Sep 2025",
-    text: "Three-month internship developing WordPress websites.",
+    text: "Built and launched a client business website, Hawk International.",
+    link: { label: "hawkinternational.net.pk", href: "https://hawkinternational.net.pk/" },
   },
 ];
 
@@ -123,6 +140,7 @@ export const projects = [
     title: "Barq-e-Insaf",
     subtitle: "Legal AI Chatbot & Lawyer Matching Platform",
     status: "Final Year Project · In active development",
+    period: "Jan 2026 — Dec 2026",
     description:
       "An AI legal assistant that answers family and property law questions in English, Urdu and Sindhi, and connects citizens with lawyers — with dedicated dashboards for citizens, lawyers and admins.",
     highlights: [
@@ -137,6 +155,7 @@ export const projects = [
   },
   {
     category: "Deep Learning · Audio",
+    period: "Apr 2026 — Jun 2026",
     icon: "wave",
     title: "Respiratory Condition Detection",
     subtitle: "Deep learning on lung sounds",
@@ -147,6 +166,7 @@ export const projects = [
   },
   {
     category: "Deep Learning · Imaging",
+    period: "Apr 2026 — Jun 2026",
     icon: "scan",
     title: "Chest X-Ray Disease Classification",
     subtitle: "Medical imaging with CNNs",

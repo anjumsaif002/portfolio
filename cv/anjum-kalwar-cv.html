@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Anjum Kalwar — CV source (kept short on purpose; details live on the portfolio).
+  Anjum Kalwar — CV source (same content as the Overleaf CV, ATS-friendly).
   Edit the text here, then turn it into a PDF (one command, see cv/README.md).
 -->
 <html lang="en">
@@ -13,101 +13,120 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 210mm; }
   body {
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 10pt;
-    line-height: 1.38;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 9.4pt;
+    line-height: 1.27;
     color: #0f172a;
-    padding: 30pt 40pt 0 40pt;
+    padding: 20pt 30pt 0 30pt;
   }
   a { color: #1e3a8a; text-decoration: none; }
 
   header { text-align: center; }
-  h1 { font-size: 20pt; color: #1e3a8a; line-height: 1.15; }
-  .title { font-size: 12pt; font-weight: bold; margin-top: 2pt; }
-  .contact { margin-top: 7pt; }
-  .contact .sep { margin: 0 7pt; color: #64748b; }
+  h1 { font-size: 19pt; color: #1e3a8a; line-height: 1.15; }
+  .title { font-size: 11.5pt; font-weight: bold; margin-top: 1pt; }
+  .contact { margin-top: 3pt; }
+  .sep { margin: 0 5pt; color: #64748b; }
 
   h2 {
-    font-size: 11.5pt; color: #1e3a8a; margin: 14pt 0 5pt;
-    padding-bottom: 2pt; border-bottom: 0.8pt solid #cbd5e1;
+    font-size: 11.5pt; color: #1e3a8a; margin: 8pt 0 3pt;
+    padding-bottom: 1pt; border-bottom: 0.8pt solid #94a3b8;
   }
   .row { display: flex; justify-content: space-between; gap: 12pt; }
-  .muted { color: #475569; }
-  .italic { font-style: italic; }
-  .entry + .entry { margin-top: 7pt; }
+  .row > span:last-child { white-space: nowrap; }
+  .entry + .entry { margin-top: 4pt; }
+  i { color: #334155; }
 
-  ul { list-style: none; margin-top: 3pt; }
-  ul > li { position: relative; padding-left: 11pt; margin-top: 2.5pt; }
+  ul { list-style: none; margin-top: 1pt; }
+  ul > li { position: relative; padding-left: 10pt; margin-top: 0.5pt; }
   ul > li::before { content: "•"; position: absolute; left: 1pt; }
-
-  .portfolio {
-    margin-top: 16pt; padding: 8pt 12pt; text-align: center;
-    border: 0.8pt solid #cbd5e1; background: #f1f5f9;
-  }
 </style>
 </head>
 <body>
 
 <header>
   <h1>Anjum Kalwar</h1>
-  <div class="title">Software Engineer · Java Backend</div>
+  <div class="title">Software Engineer | Java Backend Developer</div>
   <div class="contact">
-    <a href="tel:+923263993500">+92 326 3993500</a><span class="sep">·</span>
-    <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=anjumkalwar.cs@gmail.com">anjumkalwar.cs@gmail.com</a><span class="sep">·</span>
-    <a href="https://anjumkalwar.vercel.app"><b>anjumkalwar.vercel.app</b></a><span class="sep">·</span>
-    <a href="https://github.com/anjumsaif002">GitHub</a><span class="sep">·</span>
-    <a href="https://www.linkedin.com/in/anjum-k-94933b2b8/">LinkedIn</a>
+    Karachi, Pakistan<span class="sep">|</span><a href="tel:+923263993500">+92 326 3993500</a><span class="sep">|</span><a href="mailto:anjumkalwar.cs@gmail.com">anjumkalwar.cs@gmail.com</a><br>
+    <a href="https://anjumkalwar.vercel.app">anjumkalwar.vercel.app</a><span class="sep">|</span><a href="https://github.com/anjumsaif002">github.com/anjumsaif002</a><span class="sep">|</span><a href="https://www.linkedin.com/in/anjum-k-94933b2b8/">linkedin.com/in/anjum-k-94933b2b8</a>
   </div>
 </header>
 
 <h2>Summary</h2>
-<p>
-  Software Engineer at ZEDTEX LLC (USA) and final-semester BS Computer Science student at Bahria University.
-  I build Java backend services, REST APIs and microservices for an enterprise SaaS platform, with a focus on
-  clean architecture, databases and security.
-</p>
+<p>Software Engineer at ZEDTEX LLC (USA) and final-semester Computer Science student, building backend services for an enterprise SaaS platform. Experienced in Java, RESTful APIs, microservices, MySQL/PostgreSQL, Python data pipelines, Swagger/OpenAPI and cloud monitoring. Also builds AI-powered RAG systems, with a focus on backend architecture and software design.</p>
 
 <h2>Experience</h2>
 <div class="entry">
-  <div class="row"><b>Software Engineer | ZEDTEX LLC</b><span>June 2026 – Present</span></div>
-  <div class="row muted italic"><span>Enterprise Software &amp; Data Solutions</span><span>Houston, USA (Remote)</span></div>
+  <div class="row"><span><b>ZEDTEX LLC</b> – Enterprise Software &amp; Data Solutions</span><span>Houston, Texas, USA (Remote)</span></div>
+  <div class="row"><b>Software Engineer</b><span>Sep 2026 – Present</span></div>
+  <div class="row"><b>Software Engineer Intern</b><span>Jun 2026 – Sep 2026</span></div>
   <ul>
-    <li>Build and maintain REST APIs and business logic in Java for an enterprise SaaS platform.</li>
-    <li>Develop and integrate five microservices: Pulser, Altair, Sales Service, Horizon and Security Service.</li>
-    <li>Design and document APIs with Swagger/OpenAPI and Postman; manage MySQL/PostgreSQL schemas.</li>
-    <li>Automate document-extraction pipelines in Python; handle cloud console and service monitoring.</li>
+    <li>Develop and maintain RESTful APIs and core business logic in Java for an enterprise SaaS platform.</li>
+    <li>Build and integrate microservices: Pulser, Altair, Sales Service, Horizon and Security Service.</li>
+    <li>Building the Horizon web app (<a href="https://dev.zedtex.us/">dev.zedtex.us</a>) and the Andromeda REST API, documented with <a href="https://lucidop-andromeda-api-dev-141049784790.us-central1.run.app/">Swagger</a>.</li>
+    <li>Design, test and document API endpoints using Swagger/OpenAPI and Postman.</li>
+    <li>Design MySQL/PostgreSQL database schemas for transactional integrity and data persistence.</li>
+    <li>Build Python pipelines for automated document extraction and record processing.</li>
+    <li>Manage cloud console, microservice deployments and infrastructure monitoring.</li>
+    <li>Develop responsive web front-ends and work in Agile sprints with a US (Central Time) team.</li>
   </ul>
 </div>
 <div class="entry">
-  <div class="row"><b>WordPress Developer Intern | Secure Solutions</b><span>June 2025 – Sept 2025</span></div>
-  <div class="row muted italic"><span>Skill Development Council Karachi</span><span>Karachi</span></div>
+  <div class="row"><span><b>Secure Solutions</b> – Skill Development Council Karachi</span><span>Karachi, Pakistan</span></div>
+  <div class="row"><b>WordPress Developer Intern</b><span>Jun 2025 – Sep 2025</span></div>
+  <ul>
+    <li>Built and launched a client business website: <a href="https://hawkinternational.net.pk/">hawkinternational.net.pk</a>; customized WordPress themes and pages.</li>
+  </ul>
 </div>
-
-<h2>Education</h2>
-<div class="row"><b>BS Computer Science — Bahria University, Karachi Campus</b><span>2023 – 2026</span></div>
 
 <h2>Projects</h2>
-<ul>
-  <li><a href="https://barq-e-insaf-web.vercel.app/"><b>Barq-e-Insaf</b></a> — Final-year project: legal AI chatbot and lawyer-matching app using RAG, in English, Urdu and Sindhi. <span class="muted">(React Native, Python, ChromaDB)</span></li>
-  <li><a href="https://github.com/anjumsaif002/respiratory-condition-detection"><b>Respiratory Condition Detection</b></a> — CNN that classifies lung sounds. <span class="muted">(Python, CNN)</span></li>
-  <li><a href="https://github.com/anjumsaif002/chest-xray-disease-classification"><b>Chest X-Ray Classification</b></a> — CNN that detects lung diseases from X-rays. <span class="muted">(TensorFlow, Keras)</span></li>
-</ul>
-
-<h2>Skills</h2>
-<ul>
-  <li><b>Languages:</b> Java, Python, SQL, JavaScript, C++, PHP</li>
-  <li><b>Backend &amp; Data:</b> REST APIs, Microservices, Swagger/OpenAPI, MySQL, PostgreSQL, ChromaDB</li>
-  <li><b>Tools:</b> Git, IntelliJ IDEA, Postman, DataGrip, VS Code, Cloud Console</li>
-</ul>
-
-<h2>Leadership</h2>
-<ul>
-  <li><b>Design Lead</b>, Coder’s Clash 2025 · <b>Lead Organizer</b>, Teknofest Pakistan Pre-Event Designing Competition (2025) — Bahria University</li>
-</ul>
-
-<div class="portfolio">
-  Projects, certificates and event photos: <a href="https://anjumkalwar.vercel.app"><b>anjumkalwar.vercel.app</b></a>
+<div class="entry">
+  <div class="row"><span><a href="https://github.com/anjumsaif002/barq-e-insaf"><b>Barq-e-Insaf – Legal AI Chatbot &amp; Lawyer Matching App</b></a> (Final Year Project)</span><span>Jan 2026 – Dec 2026</span></div>
+  <i>React Native, Expo, Node.js, Express, PostgreSQL, Python, RAG, ChromaDB</i>
+  <ul>
+    <li>AI assistant answering family and property law queries in English, Urdu and Sindhi.</li>
+    <li>Mobile app with citizen, lawyer and admin dashboards; REST APIs generate legal documents from user input.</li>
+    <li>RAG retrieval over legal texts using vector storage. Exhibited at SuperComp'26 Project Exhibition.</li>
+  </ul>
 </div>
+<div class="entry">
+  <div class="row"><span><a href="https://github.com/anjumsaif002/respiratory-condition-detection"><b>Respiratory Condition Detection</b></a> – <i>Python, CNN, Audio Processing</i></span><span>Apr 2026 – Jun 2026</span></div>
+  <ul><li>CNN classifier that identifies respiratory conditions from lung sounds, using audio preprocessing and feature extraction.</li></ul>
+</div>
+<div class="entry">
+  <div class="row"><span><a href="https://github.com/anjumsaif002/chest-xray-disease-classification"><b>Chest X-Ray Disease Classification</b></a> – <i>Python, TensorFlow, Keras, CNN</i></span><span>Apr 2026 – Jun 2026</span></div>
+  <ul><li>CNN that classifies pulmonary diseases from chest X-rays, improved with data augmentation and optimization.</li></ul>
+</div>
+<div class="entry">
+  <div><b>Blood Bank Management System</b> – <i>PHP, SQL</i></div>
+  <ul><li>Secure database-driven web app with blood inventory tracking, donor records and transaction security.</li></ul>
+</div>
+
+<h2>Technical Skills</h2>
+<ul>
+  <li><b>Languages:</b> Java, Python, SQL, JavaScript (ES6), C++, PHP, HTML/CSS</li>
+  <li><b>Backend &amp; APIs:</b> RESTful APIs, Microservices, Swagger/OpenAPI, Node.js, Express.js, Flask</li>
+  <li><b>Databases:</b> PostgreSQL, MySQL, ChromaDB (Vector Database)</li>
+  <li><b>AI/ML &amp; Mobile:</b> RAG, LLMs, TensorFlow, Keras, CNN, React Native, Expo, WordPress</li>
+  <li><b>Tools:</b> Git, GitHub, Postman, IntelliJ IDEA, DataGrip, DBeaver, VS Code, PyCharm, Jupyter, Cloud Console</li>
+  <li><b>Practices:</b> Agile/Scrum, Object-Oriented Programming, System Design, Software Architecture</li>
+</ul>
+
+<h2>Education</h2>
+<div class="row"><span><b>Bahria University, Karachi Campus</b> – BS Computer Science</span><span>Jan 2023 – Dec 2026 (Expected)</span></div>
+
+<h2>Certifications</h2>
+<ul>
+  <li><div class="row"><span>Introduction to Generative AI – Google Cloud SkillUp / Simplilearn</span><span>2026</span></div></li>
+  <li><div class="row"><span>IBM Professional Excellence Certificate in Data Science</span><span>2025</span></div></li>
+  <li><div class="row"><span>WordPress 101 – Coursera</span><span>2025</span></div></li>
+</ul>
+
+<h2>Leadership &amp; Activities</h2>
+<ul>
+  <li><div class="row"><span><b>Lead Organizer, Designing Competition</b> – Teknofest Pakistan Pre-Event: planned scheduling, registrations and judging.</span><span>2025</span></div></li>
+  <li><div class="row"><span><b>Design Lead, Coder's Clash 2025 &amp; Co-Lead Designing, SuperComp'24</b> – BUCIS: event branding</span><span>2024–2025</span></div></li>
+</ul>
 
 </body>
 </html>

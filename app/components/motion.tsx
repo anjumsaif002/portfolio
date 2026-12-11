@@ -145,10 +145,7 @@ export function RoleRotator({ roles }: { roles: string[] }) {
   );
 }
 
-/*
-  Photo reveal: a curtain wipes up from the bottom while the photo
-  settles from a slight zoom — used on every picture on the page.
-*/
+/* Photo reveal: a soft fade-in with a small rise — used on every picture */
 export function ImageReveal({
   children,
   delay = 0,
@@ -158,15 +155,13 @@ export function ImageReveal({
   delay?: number;
   className?: string;
 }) {
-  // The OUTER box is watched for visibility: a fully clipped element
-  // counts as "not visible" to the browser, so it could never start.
   return (
     <motion.div className={className} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-40px" }}>
       <motion.div
         className="h-full"
         variants={{
-          hidden: { clipPath: "inset(100% 0% 0% 0%)", scale: 1.06, opacity: 0.4 },
-          show: { clipPath: "inset(0% 0% 0% 0%)", scale: 1, opacity: 1, transition: { duration: 1.1, delay, ease } },
+          hidden: { opacity: 0, y: 16 },
+          show: { opacity: 1, y: 0, transition: { duration: 0.7, delay, ease } },
         }}
       >
         {children}
@@ -211,28 +206,6 @@ export function Tilt({
       >
         {children}
       </motion.div>
-    </div>
-  );
-}
-
-/* An endless band of words that scrolls sideways (pauses on hover) */
-export function Marquee({ items }: { items: string[] }) {
-  const row = (hidden: boolean) => (
-    <ul aria-hidden={hidden} className="flex shrink-0 items-center gap-10 pr-10">
-      {items.map((t) => (
-        <li key={t} className="flex items-center gap-10 whitespace-nowrap font-serif text-3xl sm:text-4xl">
-          {t}
-          <span className="text-xl text-accent">✦</span>
-        </li>
-      ))}
-    </ul>
-  );
-  return (
-    <div className="marquee group flex overflow-hidden py-6 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-      <div className="marquee-track flex group-hover:[animation-play-state:paused]">
-        {row(false)}
-        {row(true)}
-      </div>
     </div>
   );
 }

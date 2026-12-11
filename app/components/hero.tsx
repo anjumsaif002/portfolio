@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { profile } from "../data";
 import { ArrowDown, Chat, Download, GitHub, LinkedIn, Mail, MapPin, Phone } from "./icons";
+import { FloatingBadges, TerminalCard } from "./graphics";
 import { RoleRotator } from "./motion";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -110,8 +111,12 @@ export function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.4, delay: 0.3 }}
-          className="mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none"
+          className="relative mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none"
         >
+          {/* Animated extras around the photo */}
+          <FloatingBadges />
+          <TerminalCard className="absolute -left-16 bottom-28 z-20 hidden md:block" />
+
           <motion.div
             initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
             animate={{ clipPath: "inset(0% 0% 0% 0%)" }}

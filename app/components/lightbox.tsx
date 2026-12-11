@@ -213,7 +213,7 @@ export function LightboxPhoto({
         sizes={sizes}
         className={`${
           fit === "contain" ? "object-contain p-3" : "object-cover"
-        } transition duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]`}
+        } transition duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]`}
       />
       {/* Zoom badge */}
       <span className="absolute right-3 top-3 grid h-9 w-9 scale-75 place-items-center bg-black/55 text-white opacity-0 backdrop-blur-sm transition duration-300 group-hover:scale-100 group-hover:opacity-100">
