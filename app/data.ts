@@ -15,7 +15,7 @@ export const profile = {
   ],
   headline: "I design and build secure, scalable backend systems that businesses run on.",
   intro:
-    "Software Developer at ZEDTEX LLC (USA) and final-semester Computer Science student at Bahria University. I build REST APIs, microservices and data pipelines for enterprise SaaS platforms — with a focus on clean architecture, data integrity and security.",
+    "Software Engineer at ZEDTEX LLC (USA) and final-semester Computer Science student at Bahria University. I build REST APIs, microservices and data pipelines for enterprise SaaS platforms — with a focus on clean architecture, data integrity and security.",
   location: "Karachi, Pakistan · Remote (US Central Time)",
   availability: "Open to backend & architecture roles",
   email: "anjumkalwar.cs@gmail.com",
@@ -48,7 +48,7 @@ export const about = {
   ],
   quote: "Good systems are quiet. They simply keep working.",
   facts: [
-    { label: "Current role", value: "Software Developer, ZEDTEX LLC (USA)" },
+    { label: "Current role", value: "Software Engineer, ZEDTEX LLC (USA)" },
     { label: "Education", value: "BS Computer Science, Bahria University" },
     { label: "Focus", value: "Backend, System Design, Security" },
     { label: "Based in", value: "Karachi · works in US Central Time" },
@@ -82,9 +82,14 @@ export const experience = [
   {
     company: "ZEDTEX LLC",
     companyNote: "Enterprise Software & Data Solutions",
-    role: "Software Developer",
-    period: "Jul 2026 — Present",
+    role: "Software Engineer",
+    period: "Jun 2026 — Present",
     current: true,
+    // How the role grew: joined as an intern, now a Software Engineer
+    growth: [
+      { role: "Software Engineer Intern", note: "Completed the internship programme" },
+      { role: "Software Engineer", note: "Current role" },
+    ],
     location: "Houston, Texas, USA · Remote",
     summary:
       "I build and integrate backend microservices for an agile, enterprise SaaS platform — from API design to databases, deployment and monitoring.",
@@ -236,6 +241,7 @@ export const education = {
 const landscape = { width: 1750, height: 1132 };
 const wide = { width: 2352, height: 1750 };
 export const certificateImages = [
+  { src: "/certificates/zedtex-internship.jpg", caption: "Software Engineer Intern — ZEDTEX LLC", width: 1760, height: 1360 },
   { src: "/certificates/coders-clash-design-lead.jpg", caption: "Design Lead — Coder’s Clash 2025", ...landscape },
   { src: "/certificates/maths-in-nature-organizer.jpg", caption: "Organizer — Mathematics in Nature Poster Competition", ...wide },
   { src: "/certificates/supercomp24-co-lead.jpg", caption: "Co-Lead, Designing — SuperComp ’24", ...landscape },
@@ -288,6 +294,13 @@ export const certifications: {
   {
     group: "Internship & courses",
     items: [
+      {
+        title: "Software Engineer Intern — ZEDTEX LLC",
+        issuer: "ZEDTEX LLC (USA)",
+        year: "2026",
+        note: "Completed the internship, then joined as a Software Engineer.",
+        image: "/certificates/zedtex-internship.jpg",
+      },
       {
         title: "Internship — WordPress Developer",
         issuer: "Secure Solutions · Skill Development Council Karachi",

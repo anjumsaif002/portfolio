@@ -134,7 +134,7 @@ export function Hero() {
               />
             </motion.div>
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-5 pb-5 pt-16 text-white">
-              <p className="text-sm opacity-80">Software Developer</p>
+              <p className="text-sm opacity-80">Software Engineer</p>
               <p className="font-serif text-2xl">ZEDTEX LLC · USA</p>
             </div>
           </motion.div>

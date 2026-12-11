@@ -47,6 +47,12 @@ export const ArrowUpRight = (p: P) => (
   </svg>
 );
 
+export const Expand = (p: P) => (
+  <svg {...base(p)}>
+    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+  </svg>
+);
+
 export const ArrowDown = (p: P) => (
   <svg {...base(p)}>
     <path d="M12 5v14M19 12l-7 7-7-7" />

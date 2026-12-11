@@ -34,7 +34,18 @@ import {
 } from "./icons";
 import { CopyButton } from "./copy-button";
 import { LightboxPhoto, LightboxProvider, LightboxTrigger } from "./lightbox";
-import { Counter, MaskLines, Reveal, Rule } from "./motion";
+import {
+  Counter,
+  DrawnTimeline,
+  ImageReveal,
+  Marquee,
+  MaskLines,
+  Reveal,
+  Rule,
+  Stagger,
+  StaggerItem,
+  Tilt,
+} from "./motion";
 
 /* "01 ———— ABOUT" header followed by a serif title */
 function SectionHeading({ no, label, title }: { no: string; label: string; title: string }) {
@@ -80,6 +91,17 @@ export function Stats() {
         ))}
       </div>
       <Rule />
+    </section>
+  );
+}
+
+/* ---------------- Scrolling skills band ---------------- */
+export function SkillBand() {
+  return (
+    <section aria-label="Core skills" className="border-b border-line">
+      <Marquee
+        items={["Java", "REST APIs", "Microservices", "PostgreSQL", "System Design", "Python", "RAG & AI", "Swagger / OpenAPI", "Cloud"]}
+      />
     </section>
   );
 }
@@ -160,6 +182,25 @@ export function Experience() {
                 <p className="mt-2 flex items-center gap-1.5 text-sm text-muted">
                   <MapPin width={14} height={14} /> {job.location}
                 </p>
+                {job.growth && (
+                  <ol className="mt-4 flex flex-wrap items-center gap-2 text-sm">
+                    {job.growth.map((g, i) => (
+                      <li key={g.role} className="flex items-center gap-2">
+                        {i > 0 && <span className="text-accent">→</span>}
+                        <span
+                          title={g.note}
+                          className={`border px-2.5 py-1 ${
+                            i === job.growth.length - 1
+                              ? "border-accent bg-accent/10 font-medium text-accent"
+                              : "border-line text-muted"
+                          }`}
+                        >
+                          {g.role}
+                        </span>
+                      </li>
+                    ))}
+                  </ol>
+                )}
               </div>
               <div className="flex flex-col items-start gap-2 sm:items-end">
                 {job.current && (
@@ -275,7 +316,7 @@ export function Projects() {
               aria-label={`Open ${featured.title} live site`}
               className="group block border-b border-line bg-primary/[0.04] p-5 sm:p-8 lg:border-b-0 lg:border-r"
             >
-              <div className="overflow-hidden border border-line bg-bg shadow-xl shadow-black/10">
+              <ImageReveal className="overflow-hidden border border-line bg-bg shadow-xl shadow-black/10 transition duration-500 group-hover:-translate-y-1 group-hover:shadow-2xl">
                 <div className="flex items-center gap-1.5 border-b border-line px-3 py-2">
                   <span className="h-2.5 w-2.5 rounded-full bg-red-400/80" />
                   <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
@@ -291,7 +332,7 @@ export function Projects() {
                     className="object-cover transition duration-700 group-hover:scale-[1.04]"
                   />
                 </div>
-              </div>
+              </ImageReveal>
               <p className="mt-4 inline-flex items-center gap-1 text-sm text-muted transition group-hover:text-accent">
                 Open the live site <ArrowUpRight width={14} height={14} />
               </p>
@@ -432,7 +473,9 @@ export function Exhibition() {
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Main photo + story */}
         <Reveal className="lg:col-span-7">
-          <LightboxPhoto index={0} photo={booth} className="aspect-[3/2]" sizes="(max-width: 1024px) 100vw, 58vw" />
+          <ImageReveal>
+            <LightboxPhoto index={0} photo={booth} className="aspect-[3/2]" sizes="(max-width: 1024px) 100vw, 58vw" />
+          </ImageReveal>
           <div className="mt-6 flex flex-wrap items-center gap-2">
             <span className="kicker text-accent">{exhibition.event}</span>
             <span className="text-muted">·</span>
@@ -447,12 +490,12 @@ export function Exhibition() {
         <div className="grid gap-6 lg:col-span-5">
           {/* Two portrait photos */}
           <div className="grid grid-cols-2 gap-4">
-            <Reveal delay={0.08}>
+            <ImageReveal delay={0.12}>
               <LightboxPhoto index={1} photo={duo} className="aspect-[3/4]" sizes="(max-width: 1024px) 50vw, 20vw" />
-            </Reveal>
-            <Reveal delay={0.16}>
+            </ImageReveal>
+            <ImageReveal delay={0.24}>
               <LightboxPhoto index={2} photo={solo} className="aspect-[3/4]" sizes="(max-width: 1024px) 50vw, 20vw" />
-            </Reveal>
+            </ImageReveal>
           </div>
 
           {/* Certificate card */}
@@ -510,13 +553,14 @@ export function Design() {
           {/* Journey timeline */}
           <div className="lg:col-span-7">
             <p className="kicker text-accent">My designing journey</p>
-            <ol className="relative mt-6 border-l border-line">
+            <DrawnTimeline className="mt-6">
+            <ol className="relative border-l border-line">
               {designJourney.map((s, i) => (
                 <li key={s.role + s.event} className="relative pb-8 pl-8 last:pb-0">
                   <Reveal delay={i * 0.06}>
                     <span
                       aria-hidden
-                      className={`absolute -left-[7px] top-1.5 h-3.5 w-3.5 rounded-full border-2 ${
+                      className={`absolute -left-[8px] top-1.5 z-10 h-3.5 w-3.5 rounded-full border-2 ${
                         s.current ? "border-accent bg-accent" : "border-accent bg-bg"
                       }`}
                     />
@@ -535,6 +579,7 @@ export function Design() {
                 </li>
               ))}
             </ol>
+            </DrawnTimeline>
           </div>
 
           {/* Teknofest story */}
@@ -569,17 +614,18 @@ export function Design() {
             <p className="kicker text-accent">From the competition</p>
             <p className="text-xs text-muted">Click a photo to view it</p>
           </div>
-          <ul className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+          {/* Bento layout: one large photo + four smaller ones */}
+          <ul className="mt-5 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {teknofest.photos.map((p, i) => (
-              <li key={p.src} className={i === 4 ? "max-sm:col-span-2 max-sm:mx-auto max-sm:w-1/2" : ""}>
-                <Reveal delay={i * 0.06}>
+              <li key={p.src} className={i === 0 ? "col-span-2 lg:row-span-2" : ""}>
+                <ImageReveal delay={i * 0.1} className="h-full">
                   <LightboxPhoto
                     index={i}
                     photo={p}
-                    className="aspect-[3/4]"
-                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+                    className={i === 0 ? "aspect-[4/5] h-full sm:aspect-[4/3] lg:aspect-auto" : "aspect-[4/5]"}
+                    sizes={i === 0 ? "(max-width: 1024px) 100vw, 50vw" : "(max-width: 1024px) 50vw, 25vw"}
                   />
-                </Reveal>
+                </ImageReveal>
               </li>
             ))}
           </ul>
@@ -599,16 +645,16 @@ export function Skills() {
           <Reveal key={g.group} delay={i * 0.08}>
             <div className="border-t border-fg pt-5">
               <p className="kicker text-accent">{g.group}</p>
-              <ul className="mt-5 flex flex-wrap gap-2">
+              <Stagger className="mt-5 flex flex-wrap gap-2">
                 {g.items.map((s) => (
-                  <li
+                  <StaggerItem
                     key={s}
-                    className="border border-line px-3 py-1.5 text-[0.95rem] transition-colors hover:border-accent hover:text-accent"
+                    className="cursor-default border border-line px-3 py-1.5 text-[0.95rem] transition duration-300 hover:-translate-y-0.5 hover:border-accent hover:bg-accent/10 hover:text-accent"
                   >
                     {s}
-                  </li>
+                  </StaggerItem>
                 ))}
-              </ul>
+              </Stagger>
             </div>
           </Reveal>
         ))}
@@ -647,21 +693,36 @@ export function Credentials() {
           <p className="kicker text-accent">My certificates</p>
           <p className="text-xs text-muted">Click a certificate to view it</p>
         </div>
-        <ul className="mt-5 grid grid-cols-2 gap-4 md:grid-cols-4">
-          {certificateImages.map((c, i) => (
-            <li key={c.src}>
-              <Reveal delay={(i % 4) * 0.06}>
-                <LightboxPhoto
-                  index={i}
-                  photo={c}
-                  fit="contain"
-                  className="aspect-[3/2] bg-white"
-                  sizes="(max-width: 768px) 50vw, 25vw"
-                />
-                <p className="mt-2 text-sm leading-snug">{c.caption}</p>
-              </Reveal>
-            </li>
-          ))}
+        <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {certificateImages.map((c, i) => {
+            const [title, by] = c.caption.split(" — ");
+            return (
+              <li key={c.src}>
+                <Reveal delay={(i % 3) * 0.08} className="h-full">
+                  <Tilt className="h-full">
+                    <figure className={`${card} group/cert flex h-full flex-col p-3 transition duration-500 hover:border-accent`}>
+                      {/* The certificate sits on a white "mat", like a framed print */}
+                      <LightboxPhoto
+                        index={i}
+                        photo={c}
+                        fit="contain"
+                        showCaption={false}
+                        className="aspect-[4/3] bg-white"
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      />
+                      <figcaption className="flex items-start gap-3 px-1.5 pb-1 pt-4">
+                        <span className="font-mono text-xs leading-6 text-accent">{String(i + 1).padStart(2, "0")}</span>
+                        <span className="min-w-0">
+                          <span className="block font-serif text-xl leading-snug">{title}</span>
+                          {by && <span className="mt-0.5 block text-sm text-muted">{by}</span>}
+                        </span>
+                      </figcaption>
+                    </figure>
+                  </Tilt>
+                </Reveal>
+              </li>
+            );
+          })}
         </ul>
       </div>
 

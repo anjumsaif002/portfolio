@@ -10,6 +10,7 @@ import {
   Experience,
   Footer,
   Projects,
+  SkillBand,
   Skills,
   Stats,
 } from "./components/sections";
@@ -24,6 +25,7 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         <Stats />
+        <SkillBand />
         <About />
         <Experience />
         <Projects />
